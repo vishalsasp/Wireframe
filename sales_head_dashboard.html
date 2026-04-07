@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Head Dashboard — Rallis India</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f4f4f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a1a18}
+
+.db{padding:24px 24px 48px;background:#f4f4f0}
+
+.header{background:#ffffff;border:0.5px solid #e0ded8;border-radius:12px;padding:18px 22px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.h-tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#3B6D11;font-weight:500;margin-bottom:4px}
+.h-title{font-size:19px;font-weight:500;color:#1a1a18;margin-bottom:2px}
+.h-sub{font-size:12px;color:#73726c}
+.h-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.hpill{padding:4px 12px;border-radius:20px;font-size:11px;background:#f1efe8;color:#73726c;border:0.5px solid #d3d1c7}
+.tbadge{padding:4px 12px;border-radius:8px;font-size:11px;background:#E6F1FB;color:#0C447C;border:0.5px solid #B5D4F4}
+
+.sec-label{font-size:10px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:#73726c;margin-bottom:10px;padding-left:2px}
+
+.kpi-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+@media(max-width:900px){.kpi-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.kpi-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.kpi{background:#ffffff;border:0.5px solid #e0ded8;border-radius:12px;padding:16px 16px 14px;border-top:3px solid transparent}
+.kpi.green{border-top-color:#3B6D11}
+.kpi.blue{border-top-color:#185FA5}
+.kpi.amber{border-top-color:#854F0B}
+.kpi.teal{border-top-color:#0F6E56}
+.kpi.purple{border-top-color:#3C3489}
+.kpi-freq{display:inline-block;font-size:9px;font-weight:500;padding:2px 7px;border-radius:6px;margin-bottom:8px;letter-spacing:.3px}
+.fm{background:#EAF3DE;color:#3B6D11}
+.fq{background:#FAEEDA;color:#854F0B}
+.kpi-lbl{font-size:11px;color:#73726c;margin-bottom:6px}
+.kpi-val{font-size:22px;font-weight:500;color:#1a1a18;line-height:1}
+.kpi-d{font-size:11px;margin-top:6px}
+.up{color:#3B6D11}.dn{color:#A32D2D}
+
+.grid{display:grid;gap:14px;margin-bottom:16px}
+.g3eq{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2eq{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.g3eq,.g2eq{grid-template-columns:1fr}}
+
+.card{background:#ffffff;border:0.5px solid #e0ded8;border-radius:12px;padding:18px 20px}
+.ctitle{font-size:13px;font-weight:500;color:#1a1a18;margin-bottom:2px}
+.csub{font-size:11px;color:#73726c;margin-bottom:14px}
+.cbadge{display:inline-block;font-size:9px;font-weight:500;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.tbl th{text-align:left;padding:7px 8px;font-size:10px;color:#73726c;font-weight:500;text-transform:uppercase;letter-spacing:.4px;border-bottom:0.5px solid #e0ded8;white-space:nowrap}
+.tbl td{padding:9px 8px;border-bottom:0.5px solid #e0ded8;color:#1a1a18;word-break:break-word}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:#f8f7f4}
+.tag{padding:2px 8px;border-radius:8px;font-size:10px;font-weight:500;white-space:nowrap}
+.tg{background:#EAF3DE;color:#3B6D11}
+.ta{background:#FAEEDA;color:#854F0B}
+.tr2{background:#FCEBEB;color:#A32D2D}
+
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:11px;color:#73726c}
+.leg-item{display:flex;align-items:center;gap:5px}
+.leg-sq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+
+@media print{
+  body{background:#fff}
+  .db{padding:16px}
+  .card,.kpi,.header{border:1px solid #ccc !important}
+}
+</style>
+</head>
+<body>
+<div class="db">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <div class="h-tag">Strategic · Leadership</div>
+      <div class="h-title">Sales Head Dashboard</div>
+      <div class="h-sub">Interaction: Arup Kumar &nbsp;·&nbsp; Rallis India · FY 2025-26 · Q4</div>
+    </div>
+    <div class="h-right">
+      <div class="hpill">Q4 FY26</div>
+      <div class="hpill">All Zones</div>
+      <div class="hpill">All Crops</div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="sec-label">Key performance indicators</div>
+  <div class="kpi-row" style="margin-bottom:18px">
+    <div class="kpi green">
+      <span class="kpi-freq fm">(M) Monthly</span>
+      <div class="kpi-lbl">Sales target vs ach.</div>
+      <div class="kpi-val">₹847 Cr</div>
+      <div class="kpi-d up">▲ 4.2% vs target</div>
+    </div>
+    <div class="kpi amber">
+      <span class="kpi-freq fq">(Q) Quarterly</span>
+      <div class="kpi-lbl">Crop portfolio mix</div>
+      <div class="kpi-val">68%</div>
+      <div class="kpi-d up">▲ 2.1pp shift</div>
+    </div>
+    <div class="kpi blue">
+      <span class="kpi-freq fq">(Q) Quarterly</span>
+      <div class="kpi-lbl">Gross margin</div>
+      <div class="kpi-val">23.4%</div>
+      <div class="kpi-d dn">▼ 0.8pp vs prev Q</div>
+    </div>
+    <div class="kpi teal">
+      <span class="kpi-freq fm">(M) Monthly</span>
+      <div class="kpi-lbl">Market share</div>
+      <div class="kpi-val">18.7%</div>
+      <div class="kpi-d up">▲ 0.5pp</div>
+    </div>
+    <div class="kpi purple">
+      <span class="kpi-freq fm">(M) Monthly</span>
+      <div class="kpi-lbl">New products cont.</div>
+      <div class="kpi-val">12.3%</div>
+      <div class="kpi-d up">▲ 1.4pp</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: 3 equal charts -->
+  <div class="sec-label">Sales performance trends</div>
+  <div class="grid g3eq" style="margin-bottom:16px">
+
+    <div class="card">
+      <div class="ctitle">Monthly sales achievement vs target <span class="cbadge fm">(M) Monthly</span></div>
+      <div class="csub">Target line at 90% · FY 2025-26</div>
+      <div style="position:relative;height:180px">
+        <canvas id="c1" role="img" aria-label="Monthly sales achievement bar chart">Apr 72%, May 78%, Jun 81%, Jul 69%, Aug 85%, Sep 91%, Oct 88%, Nov 94%, Dec 82%, Jan 89%, Feb 96%, Mar 92%.</canvas>
+      </div>
+      <div class="legend">
+        <div class="leg-item"><div class="leg-sq" style="background:#3B6D11"></div>≥90% hit</div>
+        <div class="leg-item"><div class="leg-sq" style="background:#185FA5"></div>80–89%</div>
+        <div class="leg-item"><div class="leg-sq" style="background:#854F0B"></div>&lt;80%</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle">Gross margin trend <span class="cbadge fq">(Q) Quarterly</span></div>
+      <div class="csub">Target 25% · QoQ movement</div>
+      <div style="position:relative;height:180px">
+        <canvas id="c2" role="img" aria-label="Gross margin quarterly trend">Q1 20.1%, Q2 21.8%, Q3 24.2%, Q4 23.4%.</canvas>
+      </div>
+      <div class="legend">
+        <div class="leg-item"><div class="leg-sq" style="background:#185FA5"></div>Gross margin %</div>
+        <div class="leg-item"><div class="leg-sq" style="background:#854F0B;height:3px;border-radius:0;margin-top:3px"></div>Target 25%</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle">Crop portfolio mix <span class="cbadge fq">(Q) Quarterly</span></div>
+      <div class="csub">Distribution across segments</div>
+      <div style="position:relative;height:180px">
+        <canvas id="c3" role="img" aria-label="Crop portfolio mix doughnut">Crop Protection 45%, Seeds 27%, Nutrition 21%, Others 7%.</canvas>
+      </div>
+      <div class="legend">
+        <div class="leg-item"><div class="leg-sq" style="background:#3B6D11"></div>Crop protection 45%</div>
+        <div class="leg-item"><div class="leg-sq" style="background:#185FA5"></div>Seeds 27%</div>
+        <div class="leg-item"><div class="leg-sq" style="background:#854F0B"></div>Nutrition 21%</div>
+        <div class="leg-item"><div class="leg-sq" style="background:#888780"></div>Others 7%</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 2: Zone + New Products -->
+  <div class="sec-label">Zone performance &amp; product contribution</div>
+  <div class="grid g2eq" style="margin-bottom:16px">
+
+    <div class="card">
+      <div class="ctitle">Market share by zone <span class="cbadge fm">(M) Monthly</span></div>
+      <div class="csub">Benchmark at 80% · % share per zone</div>
+      <div style="position:relative;height:220px">
+        <canvas id="c4" role="img" aria-label="Market share by zone horizontal bar">North 84%, South 91%, East 73%, West 88%, Central 79%.</canvas>
+      </div>
+      <div class="legend">
+        <div class="leg-item"><div class="leg-sq" style="background:#3B6D11"></div>Above benchmark</div>
+        <div class="leg-item"><div class="leg-sq" style="background:#854F0B"></div>Below benchmark</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle">New products contribution <span class="cbadge fm">(M) Monthly</span></div>
+      <div class="csub">Target: 15% total contribution · Status per product</div>
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:36%">Product name</th>
+            <th style="width:22%">Segment</th>
+            <th style="width:16%">Contrib.</th>
+            <th style="width:16%">Vs target</th>
+            <th style="width:10%">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Ralligold Plus</td><td>Fungicide</td><td>4.2%</td><td style="color:#3B6D11">+0.2pp</td><td><span class="tag tg">On track</span></td></tr>
+          <tr><td>Tata Bio Guard</td><td>Bio</td><td>2.8%</td><td style="color:#3B6D11">+0.3pp</td><td><span class="tag tg">On track</span></td></tr>
+          <tr><td>AquaShield Pro</td><td>Nutrition</td><td>3.1%</td><td style="color:#854F0B">-0.4pp</td><td><span class="tag ta">Near</span></td></tr>
+          <tr><td>MaxYield Hybrid</td><td>Seeds</td><td>2.2%</td><td style="color:#A32D2D">-0.8pp</td><td><span class="tag tr2">At risk</span></td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:14px;padding-top:12px;border-top:0.5px solid #e0ded8;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12px;color:#73726c">Total contribution</span>
+        <span style="font-size:14px;font-weight:500;color:#1a1a18">12.3% <span style="font-size:11px;color:#A32D2D;font-weight:400">vs 15% target</span></span>
+      </div>
+      <div style="margin-top:14px">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#73726c;margin-bottom:5px">
+          <span>Contribution progress</span><span>12.3 / 15%</span>
+        </div>
+        <div style="height:6px;background:#f1efe8;border-radius:4px;overflow:hidden">
+          <div style="width:82%;height:100%;background:#185FA5;border-radius:4px"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 3: YoY Bridge + Market Share Trend -->
+  <div class="sec-label">Variance analysis &amp; trend</div>
+  <div class="grid g2eq" style="margin-bottom:16px">
+
+    <div class="card">
+      <div class="ctitle">Sales YoY bridge — FY25 → FY26</div>
+      <div class="csub">₹ crore · contribution by growth driver</div>
+      <div style="position:relative;height:210px">
+        <canvas id="c5" role="img" aria-label="Sales waterfall FY25 to FY26">FY25 base 750Cr, Volume +68, Price +42, Mix -18, New Products +5, FY26 847Cr.</canvas>
+      </div>
+      <div class="legend">
+        <div class="leg-item"><div class="leg-sq" style="background:#185FA5"></div>Total</div>
+        <div class="leg-item"><div class="leg-sq" style="background:#3B6D11"></div>Increase</div>
+        <div class="leg-item"><div class="leg-sq" style="background:#A32D2D"></div>Decrease</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle">Market share trend <span class="cbadge fm">(M) Monthly</span></div>
+      <div class="csub">Rolling 12-month · vs 18% benchmark line</div>
+      <div style="position:relative;height:210px">
+        <canvas id="c6" role="img" aria-label="Market share 12-month trend">Monthly market share Apr–Mar FY26 ranging 17.8% to 18.7%.</canvas>
+      </div>
+      <div class="legend">
+        <div class="leg-item"><div class="leg-sq" style="background:#0F6E56"></div>Market share %</div>
+        <div class="leg-item"><div class="leg-sq" style="background:#854F0B"></div>Benchmark 18%</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 4: Decomposition Tree -->
+  <div class="sec-label">Sales decomposition — zone → segment</div>
+  <div class="card">
+    <div class="ctitle">₹847 Cr sales breakdown by zone and segment</div>
+    <div class="csub">(M) Monthly · Decomposition tree · Total → Zone → Segment</div>
+    <div id="dtree" style="overflow-x:auto;padding-top:12px"></div>
+  </div>
+
+</div>
+
+<script>
+const textCol = '#73726c';
+const gridCol = 'rgba(0,0,0,0.07)';
+const baseFont = {family:'-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif', size:11};
+
+/* C1 — Monthly Achievement Bar */
+new Chart(document.getElementById('c1'),{
+  type:'bar',
+  data:{
+    labels:['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'],
+    datasets:[
+      {
+        label:'Achievement %',
+        data:[72,78,81,69,85,91,88,94,82,89,96,92],
+        backgroundColor:[72,78,81,69,85,91,88,94,82,89,96,92].map(v=>v>=90?'#3B6D11':v>=80?'#185FA5':'#854F0B'),
+        borderRadius:4,borderSkipped:false,order:2
+      },
+      {
+        type:'line',label:'Target 90%',
+        data:Array(12).fill(90),
+        borderColor:'#A32D2D',borderWidth:1.5,borderDash:[5,4],
+        pointRadius:0,fill:false,order:1
+      }
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y}%`}}},
+    scales:{
+      x:{ticks:{color:textCol,font:{size:10},autoSkip:false,maxRotation:0},grid:{display:false},border:{display:false}},
+      y:{min:60,max:100,ticks:{color:textCol,font:{size:10},callback:v=>v+'%'},grid:{color:gridCol},border:{display:false}}
+    }
+  }
+});
+
+/* C2 — Gross Margin Line */
+new Chart(document.getElementById('c2'),{
+  type:'line',
+  data:{
+    labels:['Q1','Q2','Q3','Q4'],
+    datasets:[
+      {
+        label:'Gross margin %',data:[20.1,21.8,24.2,23.4],
+        borderColor:'#185FA5',backgroundColor:'#185FA514',
+        borderWidth:2.5,pointRadius:5,pointBackgroundColor:'#185FA5',
+        tension:0.3,fill:true,order:2
+      },
+      {
+        label:'Target 25%',data:[25,25,25,25],
+        borderColor:'#854F0B',borderWidth:1.5,borderDash:[5,4],
+        pointRadius:0,fill:false,order:1
+      }
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{ticks:{color:textCol,font:{size:11}},grid:{display:false},border:{display:false}},
+      y:{min:18,max:27,ticks:{color:textCol,font:{size:10},callback:v=>v+'%'},grid:{color:gridCol},border:{display:false}}
+    }
+  }
+});
+
+/* C3 — Doughnut */
+new Chart(document.getElementById('c3'),{
+  type:'doughnut',
+  data:{
+    labels:['Crop protection','Seeds','Nutrition','Others'],
+    datasets:[{
+      data:[45,27,21,7],
+      backgroundColor:['#3B6D11','#185FA5','#854F0B','#888780'],
+      borderWidth:2,borderColor:'#ffffff'
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,cutout:'65%',
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.label}: ${c.parsed}%`}}}
+  }
+});
+
+/* C4 — Market Share Horizontal Bar */
+const zoneData=[84,91,73,88,79];
+new Chart(document.getElementById('c4'),{
+  type:'bar',
+  data:{
+    labels:['North zone','South zone','East zone','West zone','Central zone'],
+    datasets:[
+      {
+        label:'Market share %',data:zoneData,
+        backgroundColor:zoneData.map(v=>v>=80?'#3B6D11':'#854F0B'),
+        borderRadius:4,borderSkipped:false,order:2
+      },
+      {
+        type:'line',label:'Benchmark 80%',
+        data:[80,80,80,80,80],
+        borderColor:'#A32D2D',borderWidth:1.5,borderDash:[5,4],
+        pointRadius:0,fill:false,order:1
+      }
+    ]
+  },
+  options:{
+    indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.x}%`}}},
+    scales:{
+      x:{min:60,max:100,ticks:{color:textCol,font:{size:10},callback:v=>v+'%'},grid:{color:gridCol},border:{display:false}},
+      y:{ticks:{color:textCol,font:{size:11}},grid:{display:false},border:{display:false}}
+    }
+  }
+});
+
+/* C5 — Waterfall Bridge */
+(function(){
+  const labels=['FY25 base','Volume','Price','Mix','New prd','FY26'];
+  const floats=[0,750,818,860,842,0];
+  const gains=[750,68,42,0,5,847];
+  const losses=[0,0,0,18,0,0];
+  new Chart(document.getElementById('c5'),{
+    type:'bar',
+    data:{
+      labels,
+      datasets:[
+        {label:'_base',data:floats,backgroundColor:'transparent',stack:'s'},
+        {label:'Increase',data:gains,backgroundColor:gains.map((_,i)=>i===0||i===5?'#185FA5':'#3B6D11'),borderRadius:4,borderSkipped:false,stack:'s'},
+        {label:'Decrease',data:losses,backgroundColor:'#A32D2D',borderRadius:4,borderSkipped:false,stack:'s'}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{
+        if(c.dataset.label==='_base')return null;
+        const v=c.parsed.y;
+        return v>0?`${c.dataset.label}: ₹${v}Cr`:null;
+      }}}},
+      scales:{
+        x:{ticks:{color:textCol,font:{size:10},autoSkip:false,maxRotation:0},grid:{display:false},border:{display:false}},
+        y:{min:700,max:900,stacked:true,ticks:{color:textCol,font:{size:10},callback:v=>'₹'+v+'Cr'},grid:{color:gridCol},border:{display:false}}
+      }
+    }
+  });
+})();
+
+/* C6 — Market Share Trend Line */
+new Chart(document.getElementById('c6'),{
+  type:'line',
+  data:{
+    labels:['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'],
+    datasets:[
+      {
+        label:'Market share %',
+        data:[17.8,18.0,17.9,18.1,18.3,18.4,18.5,18.6,18.5,18.6,18.7,18.7],
+        borderColor:'#0F6E56',backgroundColor:'#0F6E5612',
+        borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#0F6E56',
+        tension:0.4,fill:true
+      },
+      {
+        label:'Benchmark 18%',data:Array(12).fill(18),
+        borderColor:'#854F0B',borderWidth:1.5,borderDash:[5,4],
+        pointRadius:0,fill:false
+      }
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{ticks:{color:textCol,font:{size:10},autoSkip:false,maxRotation:0},grid:{display:false},border:{display:false}},
+      y:{min:17,max:20,ticks:{color:textCol,font:{size:10},callback:v=>v.toFixed(1)+'%'},grid:{color:gridCol},border:{display:false}}
+    }
+  }
+});
+
+/* Decomposition Tree */
+(function(){
+  const zones=[
+    {label:'North zone',val:'₹214 Cr',delta:'+6%',pos:true,segs:[
+      {label:'Crop protection',val:'₹96 Cr',delta:'+8%',pos:true},
+      {label:'Seeds',val:'₹72 Cr',delta:'+4%',pos:true},
+      {label:'Nutrition',val:'₹46 Cr',delta:'-2%',pos:false}
+    ]},
+    {label:'South zone',val:'₹196 Cr',delta:'+9%',pos:true,segs:[
+      {label:'Crop protection',val:'₹88 Cr',delta:'+11%',pos:true},
+      {label:'Seeds',val:'₹60 Cr',delta:'+6%',pos:true},
+      {label:'Nutrition',val:'₹48 Cr',delta:'+3%',pos:true}
+    ]},
+    {label:'East zone',val:'₹178 Cr',delta:'-1%',pos:false,segs:[
+      {label:'Crop protection',val:'₹82 Cr',delta:'+2%',pos:true},
+      {label:'Seeds',val:'₹56 Cr',delta:'-5%',pos:false},
+      {label:'Nutrition',val:'₹40 Cr',delta:'-3%',pos:false}
+    ]},
+    {label:'West zone',val:'₹259 Cr',delta:'+12%',pos:true,segs:[
+      {label:'Crop protection',val:'₹118 Cr',delta:'+14%',pos:true},
+      {label:'Seeds',val:'₹82 Cr',delta:'+10%',pos:true},
+      {label:'Nutrition',val:'₹59 Cr',delta:'+8%',pos:true}
+    ]}
+  ];
+
+  const bdr='#d3d1c7';
+
+  function nodeBox(lbl,val,delta,pos,bgCol,bdCol){
+    const dc=pos?'#3B6D11':'#A32D2D';
+    const darr=pos?'▲':'▼';
+    return `<div style="background:${bgCol};border:0.5px solid ${bdCol};border-radius:8px;padding:9px 13px;min-width:115px;flex-shrink:0">
+      <div style="font-size:10px;color:#73726c;margin-bottom:3px;white-space:nowrap">${lbl}</div>
+      <div style="font-size:13px;font-weight:500;color:#1a1a18">${val}</div>
+      ${delta?`<div style="font-size:10px;color:${dc};margin-top:2px">${darr} ${delta}</div>`:''}
+    </div>`;
+  }
+
+  let h=`<div style="display:flex;flex-direction:column;align-items:center;min-width:700px">`;
+  h+=nodeBox('Total sales','₹847 Cr','','','#EAF3DE','#97C459');
+  h+=`<div style="width:1px;height:18px;background:${bdr}"></div>`;
+  h+=`<div style="display:flex;width:100%;position:relative;justify-content:space-around">`;
+  h+=`<div style="position:absolute;top:0;left:12.5%;right:12.5%;height:1px;background:${bdr}"></div>`;
+
+  zones.forEach(z=>{
+    h+=`<div style="display:flex;flex-direction:column;align-items:center;flex:1">`;
+    h+=`<div style="width:1px;height:18px;background:${bdr}"></div>`;
+    h+=nodeBox(z.label,z.val,z.delta,z.pos,'#E6F1FB','#85B7EB');
+    h+=`<div style="width:1px;height:14px;background:${bdr}"></div>`;
+    h+=`<div style="display:flex;gap:6px">`;
+    z.segs.forEach(s=>{
+      h+=`<div style="display:flex;flex-direction:column;align-items:center">`;
+      h+=`<div style="width:1px;height:10px;background:${bdr}"></div>`;
+      h+=nodeBox(s.label,s.val,s.delta,s.pos,s.pos?'#EAF3DE':'#FCEBEB',s.pos?'#97C459':'#F09595');
+      h+=`</div>`;
+    });
+    h+=`</div></div>`;
+  });
+
+  h+=`</div></div>`;
+  document.getElementById('dtree').innerHTML=h;
+})();
+</script>
+</body>
+</html>

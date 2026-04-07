@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regional Manager Dashboard — Rallis India</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f4f4f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a1a18}
+.db{padding:24px 24px 48px;background:#f4f4f0}
+
+.header{background:#ffffff;border:0.5px solid #e0ded8;border-radius:12px;padding:18px 22px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.h-tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#185FA5;font-weight:500;margin-bottom:4px}
+.h-title{font-size:19px;font-weight:500;color:#1a1a18;margin-bottom:2px}
+.h-sub{font-size:12px;color:#73726c}
+.h-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.hpill{padding:4px 12px;border-radius:20px;font-size:11px;background:#f1efe8;color:#73726c;border:0.5px solid #d3d1c7}
+.tbadge{padding:4px 12px;border-radius:8px;font-size:11px;background:#E6F1FB;color:#0C447C;border:0.5px solid #B5D4F4}
+
+.sec-label{font-size:10px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:#73726c;margin-bottom:10px;padding-left:2px}
+
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+@media(max-width:800px){.kpi-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.kpi-row{grid-template-columns:1fr}}
+
+.kpi{background:#ffffff;border:0.5px solid #e0ded8;border-radius:12px;padding:16px 16px 14px;border-top:3px solid transparent}
+.kpi.blue{border-top-color:#185FA5}
+.kpi.teal{border-top-color:#0F6E56}
+.kpi.green{border-top-color:#3B6D11}
+.kpi.amber{border-top-color:#854F0B}
+.kpi-freq{display:inline-block;font-size:9px;font-weight:500;padding:2px 7px;border-radius:6px;margin-bottom:8px;letter-spacing:.3px;background:#E6F1FB;color:#185FA5}
+.kpi-lbl{font-size:11px;color:#73726c;margin-bottom:6px}
+.kpi-val{font-size:22px;font-weight:500;color:#1a1a18;line-height:1}
+.kpi-d{font-size:11px;margin-top:6px}
+.up{color:#3B6D11}.dn{color:#A32D2D}
+
+.grid{display:grid;gap:14px;margin-bottom:16px}
+.g3eq{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2eq{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.g3eq,.g2eq{grid-template-columns:1fr}}
+
+.card{background:#ffffff;border:0.5px solid #e0ded8;border-radius:12px;padding:18px 20px}
+.ctitle{font-size:13px;font-weight:500;color:#1a1a18;margin-bottom:2px}
+.csub{font-size:11px;color:#73726c;margin-bottom:14px}
+.cbadge{display:inline-block;font-size:9px;font-weight:500;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle;background:#E6F1FB;color:#185FA5}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.tbl th{text-align:left;padding:7px 10px;font-size:10px;color:#73726c;font-weight:500;text-transform:uppercase;letter-spacing:.4px;border-bottom:0.5px solid #e0ded8;white-space:nowrap}
+.tbl td{padding:9px 10px;border-bottom:0.5px solid #e0ded8;color:#1a1a18;word-break:break-word}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:#f8f7f4}
+.tag{padding:2px 8px;border-radius:8px;font-size:10px;font-weight:500;white-space:nowrap}
+.tg{background:#EAF3DE;color:#3B6D11}
+.ta{background:#FAEEDA;color:#854F0B}
+.tr2{background:#FCEBEB;color:#A32D2D}
+
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:11px;color:#73726c}
+.leg-item{display:flex;align-items:center;gap:5px}
+.leg-sq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+
+@media print{
+  body{background:#fff}
+  .db{padding:16px}
+  .card,.kpi,.header{border:1px solid #ccc !important}
+}
+</style>
+</head>
+<body>
+<div class="db">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <div class="h-tag">Tactical · Managers</div>
+      <div class="h-title">Regional Manager Dashboard</div>
+      <div class="h-sub">Zone: West India &nbsp;·&nbsp; Rallis India · FY 2025-26 · Q4</div>
+    </div>
+    <div class="h-right">
+      <div class="tbadge">Salesforce CRM</div>
+      <div class="tbadge">Excel</div>
+      <div class="hpill">Q4 FY26</div>
+      <div class="hpill">West Zone</div>
+      <div class="hpill">All Crops</div>
+    </div>
+  </div>
+
+  <!-- KPIs — exactly 4 from image -->
+  <div class="sec-label">Key performance indicators</div>
+  <div class="kpi-row">
+    <div class="kpi blue">
+      <span class="kpi-freq">(M) Monthly</span>
+      <div class="kpi-lbl">Sales target vs ach.</div>
+      <div class="kpi-val">₹214 Cr</div>
+      <div class="kpi-d up">▲ 6.1% vs target</div>
+    </div>
+    <div class="kpi teal">
+      <span class="kpi-freq">(M) Monthly</span>
+      <div class="kpi-lbl">Distributor coverage</div>
+      <div class="kpi-val">91.2%</div>
+      <div class="kpi-d up">▲ 3.4pp vs prev month</div>
+    </div>
+    <div class="kpi green">
+      <span class="kpi-freq">(M) Monthly</span>
+      <div class="kpi-lbl">Sec. sales growth</div>
+      <div class="kpi-val">8.7%</div>
+      <div class="kpi-d up">▲ 2.2pp vs prev month</div>
+    </div>
+    <div class="kpi amber">
+      <span class="kpi-freq">(M) Monthly</span>
+      <div class="kpi-lbl">New product adoption</div>
+      <div class="kpi-val">34.6%</div>
+      <div class="kpi-d dn">▼ 1.2pp vs target</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: 3 equal charts -->
+  <div class="sec-label">Sales performance trends</div>
+  <div class="grid g3eq">
+
+    <div class="card">
+      <div class="ctitle">District-wise sales achievement <span class="cbadge">(M) Monthly</span></div>
+      <div class="csub">vs 90% target line · West zone districts</div>
+      <div style="position:relative;height:200px">
+        <canvas id="c1" role="img" aria-label="District-wise sales achievement bar chart">Pune 89%, Nashik 94%, Aurangabad 76%, Nanded 88%, Kolhapur 71%, Solapur 92%, Satara 85%, Sangli 79%.</canvas>
+      </div>
+      <div class="legend">
+        <div class="leg-item"><div class="leg-sq" style="background:#3B6D11"></div>≥90% hit</div>
+        <div class="leg-item"><div class="leg-sq" style="background:#185FA5"></div>80–89%</div>
+        <div class="leg-item"><div class="leg-sq" style="background:#854F0B"></div>&lt;80%</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle">Distributor coverage <span class="cbadge">(M) Monthly</span></div>
+      <div class="csub">Active vs inactive vs new · West zone</div>
+      <div style="position:relative;height:200px">
+        <canvas id="c2" role="img" aria-label="Distributor coverage doughnut chart">Active 1247, Inactive 112, New 42.</canvas>
+      </div>
+      <div class="legend">
+        <div class="leg-item"><div class="leg-sq" style="background:#3B6D11"></div>Active 1,247</div>
+        <div class="leg-item"><div class="leg-sq" style="background:#A32D2D"></div>Inactive 112</div>
+        <div class="leg-item"><div class="leg-sq" style="background:#185FA5"></div>New 42</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle">Sec. sales growth trend <span class="cbadge">(M) Monthly</span></div>
+      <div class="csub">7-month rolling · vs primary sales growth</div>
+      <div style="position:relative;height:200px">
+        <canvas id="c3" role="img" aria-label="Secondary vs primary sales growth trend">Oct 5.2%, Nov 6.1%, Dec 7.4%, Jan 6.8%, Feb 8.0%, Mar 8.5%, Apr 8.7%.</canvas>
+      </div>
+      <div class="legend">
+        <div class="leg-item"><div class="leg-sq" style="background:#0F6E56"></div>Sec. sales growth %</div>
+        <div class="leg-item"><div class="leg-sq" style="background:#185FA5"></div>Primary sales growth %</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 2: New Product Adoption + Distributor Table -->
+  <div class="sec-label">New product adoption &amp; distributor performance</div>
+  <div class="grid g2eq">
+
+    <div class="card">
+      <div class="ctitle">New product adoption by territory <span class="cbadge">(M) Monthly</span></div>
+      <div class="csub">Target 50% adoption per territory · West zone</div>
+      <div style="position:relative;height:220px">
+        <canvas id="c4" role="img" aria-label="New product adoption horizontal bar by territory">Pune North 72%, Pune South 58%, Nashik 81%, Aurangabad 45%, Nanded 63%.</canvas>
+      </div>
+      <div class="legend">
+        <div class="leg-item"><div class="leg-sq" style="background:#3B6D11"></div>Above 50% target</div>
+        <div class="leg-item"><div class="leg-sq" style="background:#854F0B"></div>Below 50% target</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle">Top distributor performance <span class="cbadge">(M) Monthly</span></div>
+      <div class="csub">Billing achievement · West zone distributors</div>
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:32%">Distributor</th>
+            <th style="width:20%">District</th>
+            <th style="width:16%">Billing</th>
+            <th style="width:16%">Ach. %</th>
+            <th style="width:16%">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Agro Traders Co.</td><td>Pune</td><td>₹42 L</td><td style="color:#3B6D11">96%</td><td><span class="tag tg">★★★</span></td></tr>
+          <tr><td>Kissan Depot</td><td>Nashik</td><td>₹38 L</td><td style="color:#3B6D11">94%</td><td><span class="tag tg">★★★</span></td></tr>
+          <tr><td>Farm Inputs Co.</td><td>Solapur</td><td>₹29 L</td><td style="color:#854F0B">81%</td><td><span class="tag ta">★★</span></td></tr>
+          <tr><td>Green Earth Agri</td><td>Kolhapur</td><td>₹19 L</td><td style="color:#A32D2D">68%</td><td><span class="tag tr2">★</span></td></tr>
+          <tr><td>Bharat Agro Pvt</td><td>Aurangabad</td><td>₹16 L</td><td style="color:#A32D2D">62%</td><td><span class="tag tr2">★</span></td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:14px;padding-top:12px;border-top:0.5px solid #e0ded8;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12px;color:#73726c">Zone total billing</span>
+        <span style="font-size:14px;font-weight:500;color:#1a1a18">₹144 L <span style="font-size:11px;color:#3B6D11;font-weight:400">▲ 8.4% vs last month</span></span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 3: Primary vs Secondary + Adoption Trend -->
+  <div class="sec-label">Variance analysis &amp; trend</div>
+  <div class="grid g2eq">
+
+    <div class="card">
+      <div class="ctitle">Primary vs secondary sales <span class="cbadge">(M) Monthly</span></div>
+      <div class="csub">₹ crore · last 6 months comparison</div>
+      <div style="position:relative;height:210px">
+        <canvas id="c5" role="img" aria-label="Primary vs secondary sales grouped bar">6 months primary and secondary sales.</canvas>
+      </div>
+      <div class="legend">
+        <div class="leg-item"><div class="leg-sq" style="background:#185FA5"></div>Primary sales ₹Cr</div>
+        <div class="leg-item"><div class="leg-sq" style="background:#0F6E56"></div>Secondary sales ₹Cr</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle">New product adoption trend <span class="cbadge">(M) Monthly</span></div>
+      <div class="csub">Rolling 7-month · vs 50% target line</div>
+      <div style="position:relative;height:210px">
+        <canvas id="c6" role="img" aria-label="New product adoption trend line">Monthly adoption Oct to Apr ranging 22% to 34.6%.</canvas>
+      </div>
+      <div class="legend">
+        <div class="leg-item"><div class="leg-sq" style="background:#854F0B"></div>Adoption %</div>
+        <div class="leg-item"><div class="leg-sq" style="background:#A32D2D"></div>Target 50%</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 4: Decomposition Tree -->
+  <div class="sec-label">Sales decomposition — district → channel type</div>
+  <div class="card">
+    <div class="ctitle">₹214 Cr regional sales breakdown</div>
+    <div class="csub">(M) Monthly · Decomposition tree · West zone → District → Channel</div>
+    <div id="dtree" style="overflow-x:auto;padding-top:12px"></div>
+  </div>
+
+</div>
+
+<script>
+const textCol = '#73726c';
+const gridCol = 'rgba(0,0,0,0.07)';
+const ft10 = {family:'-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',size:10};
+const ft11 = {family:'-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',size:11};
+
+/* C1 — District-wise Sales Achievement */
+new Chart(document.getElementById('c1'),{
+  type:'bar',
+  data:{
+    labels:['Pune','Nashik','Aurang.','Nanded','Kolhapur','Solapur','Satara','Sangli'],
+    datasets:[
+      {label:'Achievement %',data:[89,94,76,88,71,92,85,79],
+        backgroundColor:[89,94,76,88,71,92,85,79].map(v=>v>=90?'#3B6D11':v>=80?'#185FA5':'#854F0B'),
+        borderRadius:4,borderSkipped:false,order:2},
+      {type:'line',label:'Target 90%',data:Array(8).fill(90),
+        borderColor:'#A32D2D',borderWidth:1.5,borderDash:[5,4],pointRadius:0,fill:false,order:1}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y}%`}}},
+    scales:{
+      x:{ticks:{color:textCol,font:ft10,autoSkip:false,maxRotation:0},grid:{display:false},border:{display:false}},
+      y:{min:60,max:100,ticks:{color:textCol,font:ft10,callback:v=>v+'%'},grid:{color:gridCol},border:{display:false}}
+    }
+  }
+});
+
+/* C2 — Distributor Coverage Doughnut */
+new Chart(document.getElementById('c2'),{
+  type:'doughnut',
+  data:{
+    labels:['Active','Inactive','New'],
+    datasets:[{data:[1247,112,42],backgroundColor:['#3B6D11','#A32D2D','#185FA5'],borderWidth:2,borderColor:'#ffffff'}]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,cutout:'65%',
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.label}: ${c.parsed.toLocaleString()}`}}}
+  }
+});
+
+/* C3 — Sec vs Primary Growth Trend */
+new Chart(document.getElementById('c3'),{
+  type:'line',
+  data:{
+    labels:['Oct','Nov','Dec','Jan','Feb','Mar','Apr'],
+    datasets:[
+      {label:'Sec. sales growth %',data:[5.2,6.1,7.4,6.8,8.0,8.5,8.7],
+        borderColor:'#0F6E56',backgroundColor:'#0F6E5614',borderWidth:2.5,
+        pointRadius:4,pointBackgroundColor:'#0F6E56',tension:0.35,fill:true},
+      {label:'Primary sales growth %',data:[4.8,5.2,6.1,5.9,7.0,7.2,7.5],
+        borderColor:'#185FA5',backgroundColor:'transparent',borderWidth:2,
+        pointRadius:4,pointBackgroundColor:'#185FA5',borderDash:[4,3],tension:0.35,fill:false}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{ticks:{color:textCol,font:ft10,autoSkip:false,maxRotation:0},grid:{display:false},border:{display:false}},
+      y:{min:3,max:11,ticks:{color:textCol,font:ft10,callback:v=>v+'%'},grid:{color:gridCol},border:{display:false}}
+    }
+  }
+});
+
+/* C4 — New Product Adoption Horizontal Bar */
+const adoptData=[72,58,81,45,63];
+new Chart(document.getElementById('c4'),{
+  type:'bar',
+  data:{
+    labels:['Pune North','Pune South','Nashik','Aurangabad','Nanded'],
+    datasets:[
+      {label:'Adoption %',data:adoptData,
+        backgroundColor:adoptData.map(v=>v>=50?'#3B6D11':'#854F0B'),
+        borderRadius:4,borderSkipped:false,order:2},
+      {type:'line',label:'Target 50%',data:[50,50,50,50,50],
+        borderColor:'#A32D2D',borderWidth:1.5,borderDash:[5,4],pointRadius:0,fill:false,order:1}
+    ]
+  },
+  options:{
+    indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.x}%`}}},
+    scales:{
+      x:{min:0,max:100,ticks:{color:textCol,font:ft10,callback:v=>v+'%'},grid:{color:gridCol},border:{display:false}},
+      y:{ticks:{color:textCol,font:ft11},grid:{display:false},border:{display:false}}
+    }
+  }
+});
+
+/* C5 — Primary vs Secondary Grouped Bar */
+new Chart(document.getElementById('c5'),{
+  type:'bar',
+  data:{
+    labels:['Nov','Dec','Jan','Feb','Mar','Apr'],
+    datasets:[
+      {label:'Primary sales ₹Cr',data:[32,35,31,38,36,42],backgroundColor:'#185FA5',borderRadius:4,borderSkipped:false},
+      {label:'Secondary sales ₹Cr',data:[28,30,27,34,33,40],backgroundColor:'#0F6E56',borderRadius:4,borderSkipped:false}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ₹${c.parsed.y}Cr`}}},
+    scales:{
+      x:{ticks:{color:textCol,font:ft10,autoSkip:false,maxRotation:0},grid:{display:false},border:{display:false}},
+      y:{ticks:{color:textCol,font:ft10,callback:v=>'₹'+v+'Cr'},grid:{color:gridCol},border:{display:false}}
+    }
+  }
+});
+
+/* C6 — New Product Adoption Trend */
+new Chart(document.getElementById('c6'),{
+  type:'line',
+  data:{
+    labels:['Oct','Nov','Dec','Jan','Feb','Mar','Apr'],
+    datasets:[
+      {label:'Adoption %',data:[22,25,28,26,30,32,34.6],
+        borderColor:'#854F0B',backgroundColor:'#854F0B12',borderWidth:2.5,
+        pointRadius:4,pointBackgroundColor:'#854F0B',tension:0.35,fill:true},
+      {label:'Target 50%',data:Array(7).fill(50),
+        borderColor:'#A32D2D',borderWidth:1.5,borderDash:[5,4],pointRadius:0,fill:false}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{ticks:{color:textCol,font:ft10,autoSkip:false,maxRotation:0},grid:{display:false},border:{display:false}},
+      y:{min:0,max:60,ticks:{color:textCol,font:ft10,callback:v=>v+'%'},grid:{color:gridCol},border:{display:false}}
+    }
+  }
+});
+
+/* Decomposition Tree */
+(function(){
+  const districts=[
+    {label:'Pune',val:'₹68 Cr',delta:'+9%',pos:true,channels:[
+      {label:'Dealer',val:'₹38 Cr',delta:'+12%',pos:true},
+      {label:'Retailer',val:'₹30 Cr',delta:'+6%',pos:true}
+    ]},
+    {label:'Nashik',val:'₹52 Cr',delta:'+11%',pos:true,channels:[
+      {label:'Dealer',val:'₹30 Cr',delta:'+14%',pos:true},
+      {label:'Retailer',val:'₹22 Cr',delta:'+8%',pos:true}
+    ]},
+    {label:'Solapur',val:'₹38 Cr',delta:'+4%',pos:true,channels:[
+      {label:'Dealer',val:'₹22 Cr',delta:'+6%',pos:true},
+      {label:'Retailer',val:'₹16 Cr',delta:'+1%',pos:true}
+    ]},
+    {label:'Kolhapur',val:'₹28 Cr',delta:'-3%',pos:false,channels:[
+      {label:'Dealer',val:'₹16 Cr',delta:'-2%',pos:false},
+      {label:'Retailer',val:'₹12 Cr',delta:'-5%',pos:false}
+    ]},
+    {label:'Aurang.',val:'₹28 Cr',delta:'-1%',pos:false,channels:[
+      {label:'Dealer',val:'₹15 Cr',delta:'+2%',pos:true},
+      {label:'Retailer',val:'₹13 Cr',delta:'-4%',pos:false}
+    ]}
+  ];
+
+  const bdr='#d3d1c7';
+
+  function nodeBox(lbl,val,delta,pos,bg,bd){
+    const dc=pos?'#3B6D11':'#A32D2D';
+    const arr=pos?'▲':'▼';
+    return `<div style="background:${bg};border:0.5px solid ${bd};border-radius:8px;padding:8px 12px;min-width:100px;flex-shrink:0">
+      <div style="font-size:10px;color:#73726c;margin-bottom:2px;white-space:nowrap">${lbl}</div>
+      <div style="font-size:13px;font-weight:500;color:#1a1a18">${val}</div>
+      ${delta?`<div style="font-size:10px;color:${dc};margin-top:2px">${arr} ${delta}</div>`:''}
+    </div>`;
+  }
+
+  let h=`<div style="display:flex;flex-direction:column;align-items:center;min-width:700px">`;
+  h+=nodeBox('West zone — total','₹214 Cr','+6.1%',true,'#E6F1FB','#85B7EB');
+  h+=`<div style="width:1px;height:18px;background:${bdr}"></div>`;
+  h+=`<div style="display:flex;width:100%;position:relative;justify-content:space-around">`;
+  h+=`<div style="position:absolute;top:0;left:10%;right:10%;height:1px;background:${bdr}"></div>`;
+
+  districts.forEach(d=>{
+    h+=`<div style="display:flex;flex-direction:column;align-items:center;flex:1">`;
+    h+=`<div style="width:1px;height:18px;background:${bdr}"></div>`;
+    h+=nodeBox(d.label,d.val,d.delta,d.pos,d.pos?'#EAF3DE':'#FCEBEB',d.pos?'#97C459':'#F09595');
+    h+=`<div style="width:1px;height:14px;background:${bdr}"></div>`;
+    h+=`<div style="display:flex;gap:6px">`;
+    d.channels.forEach(ch=>{
+      h+=`<div style="display:flex;flex-direction:column;align-items:center">`;
+      h+=`<div style="width:1px;height:10px;background:${bdr}"></div>`;
+      h+=nodeBox(ch.label,ch.val,ch.delta,ch.pos,
+        ch.pos?'#EAF3DE':'#FCEBEB',
+        ch.pos?'#97C459':'#F09595');
+      h+=`</div>`;
+    });
+    h+=`</div></div>`;
+  });
+
+  h+=`</div></div>`;
+  document.getElementById('dtree').innerHTML=h;
+})();
+</script>
+</body>
+</html>
